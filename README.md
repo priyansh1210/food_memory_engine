@@ -173,6 +173,3 @@ See [`DEMO.md`](DEMO.md) for a 5-minute scripted walkthrough.
 
 ---
 
-## License
-
-MIT
