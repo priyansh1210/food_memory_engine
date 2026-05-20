@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python tests/_syntax_check.py)",
+      "Bash(docker --version)",
+      "Bash(docker compose *)",
+      "Bash(docker buildx *)",
+      "Bash(docker system *)",
+      "Bash(docker version *)",
+      "Bash(docker info *)",
+      "Bash(docker container *)",
+      "Bash(kill 1161 1157 1155)",
+      "Bash(kill 1823 1819 1817)",
+      "Bash(kill 1759 1755 1753)",
+      "Bash(py -3.11 --version)",
+      "Bash(py -3.12 --version)",
+      "Bash(py -0)",
+      "Bash(py -3.11 -m venv .venv)",
+      "Bash(.venv/Scripts/python.exe -m pip install --upgrade pip)",
+      "Bash(.venv/Scripts/python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu)",
+      "Bash(.venv/Scripts/python.exe -m pip install -r requirements.txt)",
+      "Bash(POSTGRES_HOST=localhost POSTGRES_PORT=5433 .venv/Scripts/python.exe -c \"from common.config import get_engine; from sqlalchemy import text; e=get_engine\\(\\); print\\(e.connect\\(\\).execute\\(text\\('select 1'\\)\\).scalar\\(\\)\\)\")",
+      "Bash(POSTGRES_HOST=localhost POSTGRES_PORT=5433 .venv/Scripts/python.exe -m data_gen.generate)",
+      "Bash(PYTHONIOENCODING=utf-8 POSTGRES_HOST=localhost POSTGRES_PORT=5433 .venv/Scripts/python.exe -m data_gen.generate)",
+      "Bash(PYTHONIOENCODING=utf-8 POSTGRES_HOST=localhost POSTGRES_PORT=5433 ../.venv/Scripts/dbt.exe run --profiles-dir .)",
+      "Bash(PYTHONIOENCODING=utf-8 POSTGRES_HOST=localhost POSTGRES_PORT=5433 .venv/Scripts/python.exe -m ml.train)",
+      "Bash(PYTHONIOENCODING=utf-8 POSTGRES_HOST=localhost POSTGRES_PORT=5433 .venv/Scripts/python.exe -m ml.predict)",
+      "Bash(PYTHONIOENCODING=utf-8 POSTGRES_HOST=localhost POSTGRES_PORT=5433 .venv/Scripts/python.exe -m nlp.enrich)",
+      "Bash(PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe -m rag.ingest)",
+      "Bash(PYTHONIOENCODING=utf-8 POSTGRES_HOST=localhost POSTGRES_PORT=5433 .venv/Scripts/python.exe -m app.main)",
+      "Bash(curl -fsS -o /dev/null -w '%{http_code}' http://localhost:8050)"
+    ]
+  }
+}

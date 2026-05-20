@@ -1,0 +1,16 @@
+.env
+.git/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+rag/chroma_db/
+ml/artifacts/
+reports/
+data_gen/output/
+*.log

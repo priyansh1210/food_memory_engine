@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: employees
+      - name: attendance
+      - name: performance_reviews
+      - name: surveys
+      - name: exit_interviews
+      - name: hiring_pipeline

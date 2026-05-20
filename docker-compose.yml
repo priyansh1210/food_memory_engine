@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hr_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hr}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hrpass}
+      POSTGRES_DB: ${POSTGRES_DB:-hr_warehouse}
+    ports:
+      - "5433:5432"
+    volumes:
+      - hr_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hr} -d ${POSTGRES_DB:-hr_warehouse}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hr_app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hr}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hrpass}
+      POSTGRES_DB: ${POSTGRES_DB:-hr_warehouse}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+      N_EMPLOYEES: ${N_EMPLOYEES:-500}
+      SEED: ${SEED:-42}
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "8050:8050"
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    command: python -m app.main
+
+volumes:
+  hr_pgdata:

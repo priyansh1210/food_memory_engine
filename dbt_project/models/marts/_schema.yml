@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: dim_employee
+    description: One row per employee with rolled-up performance + engagement
+    columns:
+      - name: employee_id
+        tests: [unique, not_null]
+  - name: fct_attendance_monthly
+    description: Per-employee monthly attendance / overtime aggregates
+  - name: fct_attrition
+    description: Per-employee attrition outcome + signals
+    columns:
+      - name: employee_id
+        tests: [unique, not_null]
+  - name: mart_engagement
+    description: Department x month engagement aggregates
+  - name: mart_hiring_funnel
+    description: Hiring funnel conversion by department/role
+  - name: mart_team_health
+    description: Team-level (manager) health signals; flags at-risk teams
